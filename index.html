@@ -74,7 +74,66 @@
         </section>
     </main>
 
-    <footer>
+ 
+        <section class="extra-section">
+            <p class="eyebrow">✦ RANDOMNESS GENERATOR ✦</p>
+            <h2 class="section-title">גלגל הגורל 🎡</h2>
+            <p class="section-description">היקום החליט בשבילך. אין ערעורים.</p>
+
+            <div class="wheel-container">
+                <div class="wheel-pointer">▼</div>
+                <div class="wheel" id="wheel">
+                    <span>🎤</span>
+                    <span>🍕</span>
+                    <span>🕺</span>
+                    <span>👑</span>
+                    <span>🐸</span>
+                    <span>🚀</span>
+                </div>
+            </div>
+
+            <button onclick="spinWheel()">🎡 סובבי את הגלגל!</button>
+            <p id="wheel-result"></p>
+        </section>
+
+        <section class="extra-section">
+            <p class="eyebrow">✦ YOUR CHAOS JOURNEY ✦</p>
+            <h2 class="section-title">דרגת הכאוס שלך 🏆</h2>
+            <div class="xp-card">
+                <div class="xp-number" id="xp-number">0 XP</div>
+                <div class="progress">
+                    <div id="xp-bar"></div>
+                </div>
+                <p id="level-name">דרגה 1 – מתחילה בכאוס</p>
+                <button onclick="earnXP()">קבלי 10 נקודות XP ✨</button>
+            </div>
+        </section>
+
+        <section class="extra-section">
+            <p class="eyebrow">✦ ARTIFICIAL NON-INTELLIGENCE ✦</p>
+            <h2 class="section-title">דברי עם CHAOS BOT 🤖</h2>
+            <div class="bot-box">
+                <div class="bot-avatar">👾</div>
+                <p id="bot-message">שלום, אני CHAOS BOT. אני לא חכם במיוחד, אבל אני משתדל.</p>
+                <button onclick="talkToBot()">דברי איתי!</button>
+            </div>
+        </section>
+
+        <section class="extra-section">
+            <p class="eyebrow">✦ SECRET FAMILY PROTOCOL ✦</p>
+            <h2 class="section-title">הודעה מהיוצרת 💌</h2>
+            <p class="section-description">יש כאן משהו קטן למי שחשובים לי במיוחד.</p>
+            <button onclick="showParentsSurprise()">🎁 פתחו את ההפתעה</button>
+            <p id="parents-message"></p>
+        </section>
+
+        <section class="extra-section">
+            <h2 class="section-title">מצב מסיבה 🪩</h2>
+            <p class="section-description">לא מומלץ לאנשים רציניים.</p>
+            <button onclick="toggleDisco()">🪩 הפעילי / כבי דיסקו</button>
+            <button onclick="playSound()">🔊 השמיעי צליל</button>
+        </section>
+   <footer>
         CHAOS MACHINE © 2026 | MADE WITH QUESTIONABLE DECISIONS 💜
     </footer>
 
