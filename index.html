@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE CHAOS MACHINE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow"></div>
+
+    <header>
+        <div class="logo">✦ CHAOS MACHINE</div>
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <p class="eyebrow">✦ WELCOME TO THE UNKNOWN ✦</p>
+            <h1>ברוכה הבאה<br>
+                <span>למכונת הכאוס.</span>
+            </h1>
+            <p class="subtitle">
+                המקום שבו החלטות גרועות הופכות לחוויות בלתי נשכחות.
+            </p>
+            <button class="main-button" onclick="startChaos()">
+                ✨ הפעלי את הכאוס
+            </button>
+            <p id="welcome-message"></p>
+        </section>
+
+        <section class="dashboard">
+
+            <div class="card">
+                <div class="card-icon">🎲</div>
+                <h2>מכונת ההחלטות</h2>
+                <p>אין לך מושג מה לעשות? אנחנו גם לא.</p>
+                <button onclick="makeDecision()">קבלי החלטה</button>
+                <p id="decision-result"></p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔥</div>
+                <h2>מדד הדרמה</h2>
+                <p>כמה דרמה יש כרגע ביקום?</p>
+                <div class="drama-number" id="drama-number">0%</div>
+                <div class="progress">
+                    <div id="drama-bar"></div>
+                </div>
+                <button onclick="increaseDrama()">הגבירי דרמה</button>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🧠</div>
+                <h2>מחולל תירוצים</h2>
+                <p>כי לפעמים צריך הסבר. אפילו גרוע.</p>
+                <button onclick="generateExcuse()">המציאי לי תירוץ</button>
+                <p id="excuse-result"></p>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">🔐</div>
+                <h2>החדר הסודי</h2>
+                <p>לא כל אחד מורשה להיכנס לכאן.</p>
+                <button onclick="secretRoom()">נסי להיכנס</button>
+                <p id="secret-result"></p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        CHAOS MACHINE © 2026 | MADE WITH QUESTIONABLE DECISIONS 💜
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
