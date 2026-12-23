@@ -1,0 +1,245 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap');
+
+:root {
+    --purple: #a855f7;
+    --pink: #ff4fd8;
+    --dark: #090612;
+    --glass: rgba(255,255,255,0.055);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Heebo', sans-serif;
+    background: var(--dark);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: #8b20ff;
+    filter: blur(180px);
+    opacity: 0.22;
+    top: -250px;
+    right: -150px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 28px 8%;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #e8b5ff;
+    text-shadow: 0 0 18px #b44cff;
+}
+
+.status {
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #47ffae;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #47ffae;
+    margin-left: 7px;
+}
+
+main {
+    width: 84%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.welcome {
+    text-align: center;
+    padding: 100px 20px 75px;
+}
+
+.eyebrow {
+    color: #d58bff;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(42px, 7vw, 78px);
+    line-height: 1.2;
+    font-weight: 900;
+}
+
+h1 span {
+    background: linear-gradient(90deg, #c084fc, #ff4fd8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    color: #a69caf;
+    margin: 22px 0 30px;
+    font-size: 16px;
+}
+
+button {
+    font-family: inherit;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 12px 22px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(110deg, #8929d9, #e33ba9);
+    box-shadow: 0 0 22px rgba(195,65,255,0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 0 30px rgba(225,65,255,0.65);
+}
+
+.main-button {
+    padding: 16px 35px;
+    font-size: 16px;
+}
+
+#welcome-message {
+    margin-top: 20px;
+    color: #e7a8ff;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    padding-bottom: 90px;
+}
+
+.card {
+    background: var(--glass);
+    border: 1px solid rgba(190,120,255,0.2);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(15px);
+    transition: 0.35s;
+    min-height: 245px;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: #c16bff;
+    box-shadow: 0 10px 40px rgba(158,60,255,0.15);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 14px;
+}
+
+.card h2 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.card p {
+    color: #aaa0b6;
+    margin-bottom: 18px;
+    line-height: 1.6;
+}
+
+.card button {
+    margin-top: 5px;
+}
+
+.drama-number {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ff65d9;
+    margin: 10px 0;
+    text-shadow: 0 0 20px #ff4fd8;
+}
+
+.progress {
+    width: 100%;
+    height: 9px;
+    background: #30233e;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+#drama-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #a855f7, #ff4fd8);
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+#decision-result,
+#excuse-result,
+#secret-result {
+    color: #e7a8ff;
+    margin-top: 17px;
+    font-weight: 700;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: #756b80;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 700px) {
+    header {
+        padding: 22px 5%;
+    }
+
+    main {
+        width: 90%;
+    }
+
+    .welcome {
+        padding: 75px 5px 50px;
+    }
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 25px;
+    }
+
+    .status {
+        font-size: 9px;
+    }
+}
