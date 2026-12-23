@@ -133,7 +133,90 @@
             <button onclick="toggleDisco()">🪩 הפעילי / כבי דיסקו</button>
             <button onclick="playSound()">🔊 השמיעי צליל</button>
         </section>
-   <footer>
+  <!-- ULTIMATE CHAOS: מסך כניסה -->
+<section class="ultimate-section" id="entrance">
+  <div class="ultimate-card entrance-card">
+    <div class="scan-line"></div>
+    <div class="big-icon">🛸</div>
+    <h2>CHAOS SYSTEM SCANNER</h2>
+    <p id="scan-status">המערכת ממתינה לאישור שלך...</p>
+    <button onclick="startSystemScan()">התחילי סריקה 🚀</button>
+  </div>
+</section>
+
+<!-- CHAOS BOT CHAT -->
+<section class="ultimate-section" id="chaos-chat">
+  <div class="ultimate-card">
+    <div class="big-icon">🤖</div>
+    <h2>CHAOS BOT CHAT</h2>
+    <p>דברי עם הרובוט הכי לא צפוי ביקום.</p>
+    <div id="chat-messages" class="chat-messages">
+      <p class="bot-bubble">🤖 שלום, יצור אנושי. איך אפשר לייצר כאוס היום?</p>
+    </div>
+    <div class="chat-input-row">
+      <input id="chat-input" type="text" placeholder="כתבי משהו לרובוט..." onkeydown="if(event.key==='Enter')sendBotMessage()">
+      <button onclick="sendBotMessage()">שליחה</button>
+    </div>
+  </div>
+</section>
+
+<!-- משימות והישגים -->
+<section class="ultimate-section" id="achievements">
+  <div class="ultimate-card">
+    <div class="big-icon">🏆</div>
+    <h2>CHAOS ACHIEVEMENTS</h2>
+    <p>המשימות שלך להיום:</p>
+    <div class="mission">
+      <span>ללחוץ על כפתור באתר</span>
+      <button onclick="completeMission('click')">בוצע!</button>
+    </div>
+    <div class="mission">
+      <span>לדבר עם הרובוט</span>
+      <button onclick="completeMission('bot')">בוצע!</button>
+    </div>
+    <div class="mission">
+      <span>לפתור את חידת חדר הבריחה</span>
+      <button onclick="completeMission('puzzle')">בוצע!</button>
+    </div>
+    <p id="mission-status">הושלמו 0 מתוך 3 משימות</p>
+    <div class="achievement-list" id="achievement-list">
+      🔒 עדיין אין הישגים. צאי למשימה!
+    </div>
+  </div>
+</section>
+
+<!-- חדר בריחה -->
+<section class="ultimate-section" id="escape-room">
+  <div class="ultimate-card">
+    <div class="big-icon">🔐</div>
+    <h2>THE CHAOS ESCAPE ROOM</h2>
+    <p>המערכת ננעלה! רק מי שפותרת את החידה יכולה להיכנס.</p>
+    <div class="puzzle-box">
+      <p><strong>החידה הראשונה:</strong></p>
+      <p>יש לי פנים וידיים, אבל אין לי גוף. אני מראה לך את הזמן. מי אני?</p>
+      <input id="puzzle-answer" type="text" placeholder="מה התשובה?">
+      <button onclick="solvePuzzle()">בדיקת תשובה 🔓</button>
+      <p id="puzzle-result"></p>
+    </div>
+  </div>
+</section>
+
+<!-- חדר היוצרת -->
+<section class="ultimate-section creator-section" id="creator-room">
+  <div class="ultimate-card">
+    <div class="big-icon">👑</div>
+    <h2>THE CREATOR'S ROOM</h2>
+    <p>החדר הזה מיועד ליוצרת של המכונה בלבד...</p>
+    <input id="creator-code" type="password" placeholder="קוד סודי">
+    <button onclick="openCreatorRoom()">פתיחת החדר הסודי</button>
+    <div id="creator-content" class="hidden-content">
+      <h3>👑 ברוכה הבאה, יוצרת הכאוס!</h3>
+      <p>את לא רק משתמשת באתר. את זאת שיצרה את כל הטירוף הזה.</p>
+      <p>המשימה שלך: להמשיך להיות יצירתית, מצחיקה ומדהימה 💜</p>
+      <p id="creator-stats"></p>
+    </div>
+  </div>
+</section> <footer>
         CHAOS MACHINE © 2026 | MADE WITH QUESTIONABLE DECISIONS 💜
     </footer>
 
