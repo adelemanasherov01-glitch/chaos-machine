@@ -752,3 +752,111 @@ button {
     width: 100%;
   }
 }
+/* ===== PART 5: CHAOS APOCALYPSE ===== */
+
+.apocalypse-card {
+  border: 1px solid #ff5b7c;
+  box-shadow: 0 0 25px rgba(255, 50, 90, 0.25);
+}
+
+.apocalypse-mode {
+  animation: apocalypseShake 0.35s infinite;
+}
+
+.apocalypse-mode .ultimate-card {
+  border-color: #ff426f;
+  box-shadow: 0 0 30px rgba(255, 40, 90, 0.45);
+}
+
+@keyframes apocalypseShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(2px, -1px) rotate(0.15deg); }
+  50% { transform: translate(-2px, 1px) rotate(-0.15deg); }
+  75% { transform: translate(1px, 2px) rotate(0.1deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.chaos-result {
+  min-height: 55px;
+  margin-top: 18px;
+  padding: 16px;
+  border-radius: 14px;
+  background: rgba(180, 100, 255, 0.13);
+  font-size: 19px;
+  font-weight: bold;
+  color: #f0c5ff;
+}
+
+.news-label {
+  color: #ff9dce;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+#chaos-headline {
+  min-height: 55px;
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #ffe0a8;
+  line-height: 1.6;
+}
+
+.personality-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 18px 0;
+}
+
+.personality-options button {
+  max-width: 100%;
+}
+
+#personality-result {
+  min-height: 45px;
+  margin-top: 18px;
+  color: #e6b7ff;
+}
+
+.party-card {
+  border-color: #ffd36e;
+  box-shadow: 0 0 28px rgba(255, 200, 80, 0.2);
+}
+
+#parents-party-result {
+  margin-top: 18px;
+  color: #ffe4a8;
+  font-size: 21px;
+  font-weight: bold;
+  line-height: 1.7;
+}
+
+#confetti-container {
+  position: relative;
+  min-height: 0;
+}
+
+.confetti-piece {
+  position: fixed;
+  top: -20px;
+  z-index: 9999;
+  pointer-events: none;
+  font-size: 22px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apocalypse-mode,
+  .confetti-piece {
+    animation: none;
+  }
+}
