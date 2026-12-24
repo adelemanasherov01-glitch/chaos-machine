@@ -252,3 +252,184 @@ updateDrama();
 updateXP();
 
 console.log("ALL SYSTEMS READY 🚀");
+// ===== ULTIMATE CHAOS JAVASCRIPT =====
+
+// 1. סריקת מערכת
+function startSystemScan() {
+  const status = document.getElementById("scan-status");
+  const messages = [
+    "סורקת את רמת הכאוס שלך...",
+    "בודקת אם את אנושית...",
+    "מאתרת ניצוצות של טירוף...",
+    "הסריקה הושלמה! את מסוכנת למערכת 😈"
+  ];
+
+  let step = 0;
+  status.textContent = messages[step];
+
+  const timer = setInterval(() => {
+    step++;
+
+    if (step < messages.length) {
+      status.textContent = messages[step];
+    } else {
+      clearInterval(timer);
+    }
+  }, 1100);
+}
+
+// 2. צ'אט עם הרובוט
+function sendBotMessage() {
+  const input = document.getElementById("chat-input");
+  const chat = document.getElementById("chat-messages");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const userBubble = document.createElement("p");
+  userBubble.className = "user-bubble";
+  userBubble.textContent = "🧑 " + message;
+  chat.appendChild(userBubble);
+
+  input.value = "";
+
+  const lowerMessage = message.toLowerCase();
+
+  let answer = "מעניין... אני צריך לפחות 47 שניות כדי להבין את זה. 🤖";
+
+  if (lowerMessage.includes("שלום") || lowerMessage.includes("היי")) {
+    answer = "שלום לך, מנהלת הכאוס! 👑";
+  } else if (lowerMessage.includes("מה נשמע")) {
+    answer = "המעבד שלי רותח מרוב דרמה. תודה ששאלת! 🔥";
+  } else if (lowerMessage.includes("בדיחה")) {
+    answer = "למה המחשב הלך לרופא? כי היה לו וירוס! 😂";
+  } else if (lowerMessage.includes("אהבה")) {
+    answer = "אהבה היא כמו Wi-Fi: לפעמים לא רואים אותה, אבל מרגישים כשאין אותה. 💜";
+  } else if (lowerMessage.includes("כאוס")) {
+    answer = "כאוס? סוף סוף מישהי שמדברת בשפה שלי! 😈";
+  } else if (lowerMessage.includes("עזרה")) {
+    answer = "העצה שלי: לחצי על כל הכפתורים. מה כבר יכול להשתבש? 🚀";
+  }
+
+  setTimeout(() => {
+    const botBubble = document.createElement("p");
+    botBubble.className = "bot-bubble";
+    botBubble.textContent = "🤖 " + answer;
+    chat.appendChild(botBubble);
+    chat.scrollTop = chat.scrollHeight;
+  }, 450);
+
+  chat.scrollTop = chat.scrollHeight;
+  completeMission("bot");
+}
+
+// 3. משימות והישגים
+const completedChaosMissions = new Set(
+  JSON.parse(localStorage.getItem("chaosMissions") || "[]")
+);
+
+function completeMission(mission) {
+  if (completedChaosMissions.has(mission)) {
+    document.getElementById("mission-status").textContent =
+      "המשימה הזאת כבר הושלמה! את מהירה מדי 😎";
+    return;
+  }
+
+  completedChaosMissions.add(mission);
+
+  localStorage.setItem(
+    "chaosMissions",
+    JSON.stringify([...completedChaosMissions])
+  );
+
+  const count = completedChaosMissions.size;
+
+  document.getElementById("mission-status").textContent =
+    `הושלמו ${count} מתוך 3 משימות`;
+
+  const achievements = document.getElementById("achievement-list");
+
+  const names = {
+    click: "🖱️ אלופת הקליקים",
+    bot: "🤖 לוחשת לרובוטים",
+    puzzle: "🔐 מפצחת הקודים"
+  };
+
+  achievements.textContent =
+    [...completedChaosMissions].map(item => names[item]).join(" | ");
+
+  if (typeof earnXP === "function") {
+    earnXP();
+  }
+
+  if (count === 3) {
+    achievements.textContent += " | 👑 מלכת הכאוס!";
+  }
+}
+
+// 4. חדר הבריחה
+function solvePuzzle() {
+  const answer = document
+    .getElementById("puzzle-answer")
+    .value.trim()
+    .toLowerCase();
+
+  const result = document.getElementById("puzzle-result");
+
+  if (answer === "שעון" || answer === "clock") {
+    result.textContent = "🎉 נכון!!! פתחת את החדר!";
+    result.style.color = "#a8ffbd";
+    completeMission("puzzle");
+  } else {
+    result.textContent = "❌ לא הפעם... נסי לחשוב על משהו שמראה שעה.";
+    result.style.color = "#ff9b9b";
+  }
+}
+
+// 5. חדר היוצרת
+function openCreatorRoom() {
+  const code = document.getElementById("creator-code").value.trim();
+  const content = document.getElementById("creator-content");
+
+  if (code === "CHAOS2026") {
+    content.classList.add("show");
+
+    const missions = completedChaosMissions.size;
+    const xp = localStorage.getItem("chaosXP") || "0";
+
+    document.getElementById("creator-stats").textContent =
+      `המשימות שהושלמו: ${missions}/3 | נקודות XP: ${xp}`;
+  } else {
+    content.classList.remove("show");
+    alert("🚨 קוד שגוי! מערכת היוצרת נשארת נעולה.");
+  }
+}
+
+// 6. טעינת מצב המשימות כשפותחים את האתר
+function loadChaosMissions() {
+  const count = completedChaosMissions.size;
+
+  const status = document.getElementById("mission-status");
+  const achievements = document.getElementById("achievement-list");
+
+  const names = {
+    click: "🖱️ אלופת הקליקים",
+    bot: "🤖 לוחשת לרובוטים",
+    puzzle: "🔐 מפצחת הקודים"
+  };
+
+  status.textContent = `הושלמו ${count} מתוך 3 משימות`;
+
+  if (count === 0) {
+    achievements.textContent = "🔒 עדיין אין הישגים. צאי למשימה!";
+  } else {
+    achievements.textContent =
+      [...completedChaosMissions].map(item => names[item]).join(" | ");
+  }
+
+  if (count === 3) {
+    achievements.textContent += " | 👑 מלכת הכאוס!";
+  }
+}
+
+loadChaosMissions();
