@@ -980,3 +980,278 @@ button {
     text-align: center;
   }
 }
+/* ===== PART 7: CHAOS CINEMA CSS ===== */
+
+/* מסך פתיחה */
+
+.cinema-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  background:
+    radial-gradient(circle at center, #45206b, #10051f 75%);
+  color: white;
+  transition: opacity 0.8s ease,
+              visibility 0.8s ease;
+}
+
+.cinema-intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cinema-intro h1 {
+  font-size: clamp(38px, 9vw, 75px);
+  letter-spacing: 5px;
+  color: #e4b5ff;
+  text-shadow:
+    0 0 10px #bd66ff,
+    0 0 30px #9c36ff,
+    0 0 60px #8125ff;
+  animation: cinemaGlow 2s infinite alternate;
+}
+
+.cinema-intro h2 {
+  font-size: 16px;
+  letter-spacing: 4px;
+}
+
+.intro-stars {
+  font-size: 35px;
+  animation: cinemaFloat 2s infinite ease-in-out;
+}
+
+.intro-small {
+  letter-spacing: 4px;
+  font-size: 12px;
+  color: #d6a5ff;
+}
+
+.intro-line {
+  width: 130px;
+  height: 2px;
+  background: #d9a1ff;
+  box-shadow: 0 0 15px #c56aff;
+  margin: 20px;
+}
+
+.intro-description {
+  font-size: 16px;
+}
+
+.cinema-intro button {
+  margin-top: 25px;
+  padding: 16px 30px;
+  font-size: 16px;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #a64dff, #5420a0);
+  box-shadow: 0 0 25px #a64dff;
+}
+
+.intro-footer {
+  position: absolute;
+  bottom: 20px;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+/* אנימציות */
+
+@keyframes cinemaGlow {
+  from {
+    text-shadow: 0 0 10px #a64dff;
+  }
+  to {
+    text-shadow: 0 0 35px #e6b5ff,
+                 0 0 65px #a64dff;
+  }
+}
+
+@keyframes cinemaFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* כותרת הסרט */
+
+.cinema-title {
+  margin: 30px 0;
+  padding: 20px;
+  background: linear-gradient(
+    135deg,
+    rgba(120, 40, 190, 0.25),
+    rgba(30, 10, 60, 0.6)
+  );
+  border: 1px solid #a45cff;
+  border-radius: 15px;
+}
+
+.cinema-title span {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #d6a5ff;
+}
+
+.cinema-title h2 {
+  font-size: 27px;
+  color: #e8caff;
+}
+
+/* סרטון */
+
+.video-container {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 2px solid #a45cff;
+  box-shadow: 0 0 25px rgba(164, 92, 255, 0.4);
+  background: #10051f;
+}
+
+.video-container video {
+  display: block;
+  width: 100%;
+  max-height: 450px;
+  object-fit: contain;
+}
+
+.video-caption {
+  color: #d6a5ff;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin: 15px;
+}
+
+/* גלריה */
+
+.gallery-heading {
+  margin-top: 40px;
+}
+
+.gallery-heading h2 {
+  color: #e6c2ff;
+}
+
+.chaos-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 22px;
+}
+
+.chaos-gallery button {
+  padding: 0;
+  overflow: hidden;
+  background: #24113b;
+  border: 1px solid #a45cff;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.chaos-gallery button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px #a45cff;
+}
+
+.chaos-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.chaos-gallery span {
+  display: block;
+  padding: 12px 5px;
+  font-size: 12px;
+}
+
+/* תצוגת תמונה */
+
+.photo-viewer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: rgba(5, 0, 15, 0.96);
+}
+
+.photo-viewer.active {
+  display: flex;
+}
+
+.photo-viewer img {
+  max-width: 95%;
+  max-height: 80vh;
+  object-fit: contain;
+  border: 2px solid #c28aff;
+  border-radius: 12px;
+  box-shadow: 0 0 35px #923bff;
+}
+
+.photo-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 45px;
+  height: 45px;
+  font-size: 23px;
+}
+
+/* סיום הסרט */
+
+.ending-card {
+  text-align: center;
+  background: linear-gradient(
+    145deg,
+    rgba(80, 30, 120, 0.5),
+    rgba(20, 5, 40, 0.8)
+  );
+}
+
+.ending-title {
+  color: #d9a5ff;
+  text-shadow: 0 0 15px #a64dff;
+  letter-spacing: 3px;
+  margin: 25px 0;
+}
+
+/* מובייל */
+
+@media (max-width: 500px) {
+  .cinema-intro h1 {
+    letter-spacing: 2px;
+  }
+
+  .chaos-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cinema-title h2 {
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinema-intro *,
+  .cinema-intro {
+    animation: none !important;
+    transition: none !important;
+  }
+}
