@@ -218,7 +218,69 @@
   </div>
 </section> <footer>
         CHAOS MACHINE © 2026 | MADE WITH QUESTIONABLE DECISIONS 💜
-    </footer>
+  <!-- PART 5: CHAOS APOCALYPSE -->
+
+<section class="ultimate-section" id="apocalypse">
+  <div class="ultimate-card apocalypse-card">
+    <div class="big-icon">🌩️</div>
+    <h2>THE APOCALYPSE BUTTON</h2>
+    <p>אזהרה: לחיצה על הכפתור עלולה לגרום לעודף דרמה.</p>
+    <button onclick="toggleApocalypse()">הפעילי אפוקליפסה 💥</button>
+    <p id="apocalypse-status">העולם עדיין יציב... בערך.</p>
+  </div>
+</section>
+
+<!-- כפתור כאוס אקראי -->
+<section class="ultimate-section" id="random-chaos">
+  <div class="ultimate-card">
+    <div class="big-icon">🎲</div>
+    <h2>RANDOM CHAOS GENERATOR</h2>
+    <p>אף אחד לא יודע מה יקרה בלחיצה הבאה.</p>
+    <button onclick="randomChaos()">תני לי כאוס!</button>
+    <div id="random-chaos-result" class="chaos-result">
+      מחכה לאסון הראשון...
+    </div>
+  </div>
+</section>
+
+<!-- חדשות הכאוס -->
+<section class="ultimate-section" id="chaos-news">
+  <div class="ultimate-card">
+    <div class="big-icon">📰</div>
+    <h2>CHAOS NEWS NETWORK</h2>
+    <p class="news-label">חדשות מתפרצות מהיקום המקביל</p>
+    <h3 id="chaos-headline">הכתבים שלנו עדיין מתאוששים...</h3>
+    <button onclick="nextChaosNews()">עדכון חדשות 🔄</button>
+  </div>
+</section>
+
+<!-- מבחן אישיות -->
+<section class="ultimate-section" id="chaos-personality">
+  <div class="ultimate-card">
+    <div class="big-icon">🧠</div>
+    <h2>WHAT KIND OF CHAOS ARE YOU?</h2>
+    <p>בחרי את הפעילות שהכי מתאימה לך:</p>
+    <div class="personality-options">
+      <button onclick="showChaosPersonality('wild')">לרקוד באמצע הסלון 💃</button>
+      <button onclick="showChaosPersonality('genius')">להמציא תוכנית גאונית 🧠</button>
+      <button onclick="showChaosPersonality('sleepy')">לישון ולדחות הכול 😴</button>
+      <button onclick="showChaosPersonality('drama')">להפוך כל דבר לדרמה 🎭</button>
+    </div>
+    <h3 id="personality-result">התוצאה שלך מחכה...</h3>
+  </div>
+</section>
+
+<!-- מסיבת הפתעה -->
+<section class="ultimate-section" id="parents-party">
+  <div class="ultimate-card party-card">
+    <div class="big-icon">🎉</div>
+    <h2>THE PARENTS SURPRISE</h2>
+    <p>רגע מיוחד להורים שהגיעו עד לכאן!</p>
+    <button onclick="launchParentsParty()">הפעילו את ההפתעה 🎊</button>
+    <div id="parents-party-result"></div>
+    <div id="confetti-container"></div>
+  </div>
+</section>  </footer>
 
     <script src="script.js"></script>
 </body>
