@@ -216,7 +216,97 @@
       <p id="creator-stats"></p>
     </div>
   </div>
-</section> <footer>
+</section> <!-- PART 6: CHAOS WORLD -->
+
+<section class="ultimate-section" id="chaos-world">
+  <div class="ultimate-card world-card">
+    <div class="big-icon">🗺️</div>
+    <h2>WELCOME TO CHAOS WORLD</h2>
+    <p>בחרי אזור בעולם וגלי מה מסתתר בו!</p>
+
+    <div class="world-map">
+      <button onclick="visitWorld('castle')">🏰<span>טירת הכאוס</span></button>
+      <button onclick="visitWorld('forest')">🌳<span>יער המסתורין</span></button>
+      <button onclick="visitWorld('space')">🚀<span>תחנת החלל</span></button>
+      <button onclick="visitWorld('candy')">🍭<span>אי הממתקים</span></button>
+    </div>
+
+    <div id="world-message" class="world-message">
+      בחרי מקום כדי להתחיל לחקור!
+    </div>
+  </div>
+</section>
+
+<!-- חנות מטבעות -->
+<section class="ultimate-section" id="chaos-shop">
+  <div class="ultimate-card">
+    <div class="big-icon">🪙</div>
+    <h2>CHAOS COIN SHOP</h2>
+    <p>המטבעות שלך: <strong id="coin-balance">0</strong> 🪙</p>
+    <p>אפשר לצבור מטבעות במשחק ולקנות פריטים דמיוניים!</p>
+
+    <div class="shop-items">
+      <div class="shop-item">
+        <span>👑 כתר מלכת הכאוס</span>
+        <button onclick="buyChaosItem('crown', 20)">קנייה — 20 🪙</button>
+      </div>
+      <div class="shop-item">
+        <span>🦄 חד קרן אישי</span>
+        <button onclick="buyChaosItem('unicorn', 35)">קנייה — 35 🪙</button>
+      </div>
+      <div class="shop-item">
+        <span>🛸 חללית פרטית</span>
+        <button onclick="buyChaosItem('spaceship', 50)">קנייה — 50 🪙</button>
+      </div>
+    </div>
+
+    <div id="shop-message" class="world-message">
+      החנות מחכה לקונה הראשונה!
+    </div>
+    <div id="owned-items"></div>
+  </div>
+</section>
+
+<!-- אווטאר אישי -->
+<section class="ultimate-section" id="chaos-avatar">
+  <div class="ultimate-card">
+    <div class="big-icon">🧙</div>
+    <h2>CREATE YOUR CHAOS AVATAR</h2>
+    <p>בחרי את הדמות שלך בעולם הכאוס:</p>
+
+    <div class="avatar-choices">
+      <button onclick="chooseAvatar('👑')">👑</button>
+      <button onclick="chooseAvatar('🦄')">🦄</button>
+      <button onclick="chooseAvatar('👽')">👽</button>
+      <button onclick="chooseAvatar('🐸')">🐸</button>
+      <button onclick="chooseAvatar('🐱')">🐱</button>
+      <button onclick="chooseAvatar('🧙')">🧙</button>
+    </div>
+
+    <div id="avatar-preview" class="avatar-preview">❔</div>
+    <p id="avatar-message">עדיין לא בחרת דמות.</p>
+  </div>
+</section>
+
+<!-- משחק מהירות -->
+<section class="ultimate-section" id="star-game">
+  <div class="ultimate-card">
+    <div class="big-icon">🎯</div>
+    <h2>STAR CATCHER</h2>
+    <p>לחצי על הכוכב כמה שיותר פעמים לפני שנגמר הזמן!</p>
+
+    <p>זמן: <strong id="game-time">15</strong> שניות</p>
+    <p>ניקוד: <strong id="game-score">0</strong></p>
+
+    <button id="game-start" onclick="startStarGame()">התחלת משחק 🚀</button>
+
+    <div id="game-area">
+      <button id="star-target" onclick="catchStar()" disabled>⭐</button>
+    </div>
+
+    <p id="game-message">מוכנה לאתגר?</p>
+  </div>
+</section><footer>
         CHAOS MACHINE © 2026 | MADE WITH QUESTIONABLE DECISIONS 💜
   <!-- PART 5: CHAOS APOCALYPSE -->
 
