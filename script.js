@@ -732,3 +732,74 @@ function loadChaosWorld() {
 }
 
 loadChaosWorld();
+// ===== PART 7: CHAOS CINEMA JAVASCRIPT =====
+
+// מסך הכניסה
+function enterChaosCinema() {
+  const intro = document.getElementById("cinema-intro");
+
+  intro.classList.add("hidden");
+
+  localStorage.setItem("chaosCinemaVisited", "true");
+}
+
+// צפייה חוזרת בפתיח
+function replayChaosIntro() {
+  const intro = document.getElementById("cinema-intro");
+
+  intro.classList.remove("hidden");
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+// גלריית תמונות
+function openChaosPhoto(index) {
+  const photos = document.querySelectorAll(
+    ".chaos-gallery img"
+  );
+
+  if (!photos[index]) return;
+
+  const viewer = document.getElementById("photo-viewer");
+  const expanded = document.getElementById("expanded-photo");
+
+  expanded.src = photos[index].src;
+  expanded.alt = photos[index].alt;
+
+  viewer.classList.add("active");
+  document.body.style.overflow = "hidden";
+}
+
+// סגירת תמונה
+function closeChaosPhoto() {
+  const viewer = document.getElementById("photo-viewer");
+
+  viewer.classList.remove("active");
+  document.body.style.overflow = "";
+}
+
+// סגירה באמצעות Escape
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    closeChaosPhoto();
+  }
+});
+
+// טעינת הקולנוע
+function loadChaosCinema() {
+  const intro = document.getElementById("cinema-intro");
+
+  if (!intro) return;
+
+  // אם המבקר כבר נכנס בעבר, לא מציגים שוב את הפתיח
+  if (localStorage.getItem("chaosCinemaVisited") === "true") {
+    intro.classList.add("hidden");
+  }
+}
+
+loadChaosCinema();
+
+// ===== END OF PART 7 =====
