@@ -370,7 +370,110 @@
     <div id="parents-party-result"></div>
     <div id="confetti-container"></div>
   </div>
-</section>  </footer>
+</section> <!-- ===== PART 7: THE CHAOS CINEMA ===== -->
+
+<!-- מסך פתיחה -->
+<div id="cinema-intro" class="cinema-intro">
+  <div class="intro-stars">✨ ⭐ ✨</div>
+  <p class="intro-small">A NEW ADVENTURE BEGINS</p>
+  <h1>CHAOS WORLD</h1>
+  <h2>THE CINEMA EXPERIENCE</h2>
+  <div class="intro-line"></div>
+  <p class="intro-description">
+    ברוכה הבאה לעולם שבו הכול אפשרי...
+  </p>
+  <button onclick="enterChaosCinema()">
+    ENTER THE WORLD 🚀
+  </button>
+  <p class="intro-footer">CREATED WITH CHAOS & LOVE 💜</p>
+</div>
+
+<!-- אזור הקולנוע -->
+<section class="ultimate-section" id="chaos-cinema">
+
+  <div class="ultimate-card cinema-card">
+    <div class="big-icon">🎬</div>
+    <h2>THE CHAOS CINEMA</h2>
+    <p>Welcome to your own magical movie universe!</p>
+
+    <div class="cinema-title">
+      <span>✦ NOW PRESENTING ✦</span>
+      <h2>THE CHAOS STORY</h2>
+    </div>
+
+    <!-- סרטון -->
+    <div class="video-container">
+      <video id="chaos-video" controls playsinline preload="metadata">
+        <source src="assets/chaos-intro.mp4" type="video/mp4">
+        הדפדפן שלך לא תומך בהפעלת הסרטון.
+      </video>
+    </div>
+
+    <p class="video-caption">
+      🎥 YOUR VERY OWN CHAOS MOVIE
+    </p>
+
+    <!-- גלריית תמונות -->
+    <div class="gallery-heading">
+      <h2>📸 CHAOS GALLERY</h2>
+      <p>רגעים קסומים מהעולם שלנו</p>
+    </div>
+
+    <div class="chaos-gallery">
+
+      <button onclick="openChaosPhoto(0)">
+        <img src="assets/gallery-1.jpg" alt="Chaos memory 1">
+        <span>MAGIC WORLD ✨</span>
+      </button>
+
+      <button onclick="openChaosPhoto(1)">
+        <img src="assets/gallery-2.jpg" alt="Chaos memory 2">
+        <span>DREAM LAND 💜</span>
+      </button>
+
+      <button onclick="openChaosPhoto(2)">
+        <img src="assets/gallery-3.jpg" alt="Chaos memory 3">
+        <span>STAR MOMENTS ⭐</span>
+      </button>
+
+      <button onclick="openChaosPhoto(3)">
+        <img src="assets/gallery-4.jpg" alt="Chaos memory 4">
+        <span>FOREVER CHAOS 👑</span>
+      </button>
+
+    </div>
+
+    <!-- הגדלת תמונה -->
+    <div id="photo-viewer" class="photo-viewer"
+         role="dialog" aria-modal="true"
+         aria-label="תצוגת תמונה מוגדלת"
+         onclick="closeChaosPhoto()">
+
+      <button class="photo-close"
+              onclick="closeChaosPhoto()"
+              aria-label="סגירה">✕</button>
+
+      <img id="expanded-photo" src="" alt="תמונה מוגדלת">
+    </div>
+
+  </div>
+</section>
+
+<!-- כתוביות סיום -->
+<section class="ultimate-section">
+  <div class="ultimate-card ending-card">
+    <div class="big-icon">👑</div>
+    <h2>THE END?</h2>
+    <p>Every ending is a new beginning...</p>
+    <h2 class="ending-title">TO BE CONTINUED 💜</h2>
+    <p>CHAOS WORLD — EST. 2026</p>
+    <button onclick="replayChaosIntro()">
+      WATCH INTRO AGAIN 🎬
+    </button>
+  </div>
+</section>
+
+<!-- PART 7 END --> </footer>
 
     <script src="script.js"></script>
 </body>
