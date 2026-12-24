@@ -860,3 +860,123 @@ button {
     animation: none;
   }
 }
+/* ===== PART 6: CHAOS WORLD ===== */
+
+.world-map {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.world-map button {
+  min-height: 105px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 30px;
+  background: linear-gradient(145deg, #46216c, #21123b);
+  border: 1px solid #a45cff;
+}
+
+.world-map button span {
+  font-size: 13px;
+}
+
+.world-message {
+  margin-top: 18px;
+  padding: 14px;
+  min-height: 30px;
+  border-radius: 12px;
+  background: rgba(170, 100, 255, 0.12);
+  color: #e8caff;
+  line-height: 1.7;
+}
+
+.shop-items {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.shop-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.07);
+  text-align: right;
+}
+
+.shop-item button {
+  margin: 0;
+}
+
+.avatar-choices {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.avatar-choices button {
+  width: 62px;
+  height: 62px;
+  padding: 5px;
+  font-size: 30px;
+}
+
+.avatar-preview {
+  font-size: 75px;
+  margin: 15px;
+  animation: avatarFloat 2s ease-in-out infinite;
+}
+
+@keyframes avatarFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+#game-area {
+  position: relative;
+  height: 220px;
+  margin-top: 18px;
+  border: 1px dashed #bb83ed;
+  border-radius: 15px;
+  background: rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+}
+
+#star-target {
+  position: absolute;
+  left: 45%;
+  top: 40%;
+  width: 55px;
+  height: 55px;
+  padding: 0;
+  margin: 0;
+  font-size: 30px;
+  border-radius: 50%;
+}
+
+#star-target:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+  .world-map {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .shop-item {
+    flex-direction: column;
+    text-align: center;
+  }
+}
