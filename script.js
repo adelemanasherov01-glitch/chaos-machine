@@ -433,3 +433,115 @@ function loadChaosMissions() {
 }
 
 loadChaosMissions();
+// ===== PART 5: CHAOS APOCALYPSE JAVASCRIPT =====
+
+// 1. מצב אפוקליפסה
+let apocalypseActive = false;
+
+function toggleApocalypse() {
+  apocalypseActive = !apocalypseActive;
+
+  document.body.classList.toggle("apocalypse-mode", apocalypseActive);
+
+  const status = document.getElementById("apocalypse-status");
+
+  if (apocalypseActive) {
+    status.textContent = "🚨 האפוקליפסה התחילה! הצילו את הפיקסלים!";
+  } else {
+    status.textContent = "😇 המשבר הסתיים. העולם חזר להיות מוזר כרגיל.";
+  }
+}
+
+// 2. מחולל כאוס אקראי
+function randomChaos() {
+  const events = [
+    "🦄 חד קרן נבחר לראש ממשלת הגלקסיה!",
+    "🍕 הפיצה הודיעה שהיא רוצה להיות עגולה יותר.",
+    "🐸 צפרדע מסתורית השתלטה על קבוצת הוואטסאפ.",
+    "🚀 החללית הבאה תופעל על ידי צחוק בלבד.",
+    "🧦 כל הגרביים הבודדים התאחדו למפלגה!",
+    "👽 חייזרים ביקשו מתכון לשקשוקה.",
+    "🪩 המסיבה הוכרזה רשמית כחשובה יותר משיעורי בית.",
+    "🐱 חתול קיבל תואר דוקטור במדעי השינה.",
+    "🍉 אבטיח ביקש חופשה שנתית.",
+    "🎩 הכובע שלך יודע יותר סודות ממה שנדמה לך."
+  ];
+
+  const result = document.getElementById("random-chaos-result");
+  const event = events[Math.floor(Math.random() * events.length)];
+
+  result.textContent = event;
+  completeMission("click");
+}
+
+// 3. חדשות הכאוס
+const chaosHeadlines = [
+  "🚨 דיווח: מישהו אכל את העוגייה האחרונה. המצב מתוח.",
+  "🌍 מדענים גילו שכפתור ה'סנוז' הוא המצאה גאונית.",
+  "🐧 פינגווין נצפה הולך לעבודה עם תיק מנהלים.",
+  "📢 מומחים ממליצים על לפחות שלוש דקות של ריקוד ביום.",
+  "🛸 חללית מסתורית ביקשה המלצה למסעדה טובה.",
+  "🥔 תפוח אדמה זכה בתחרות היופי של הירקות.",
+  "⚡ ועדת הכאוס אישרה עוד יום של בלגן מוחלט."
+];
+
+function nextChaosNews() {
+  const headline = document.getElementById("chaos-headline");
+  const current = headline.textContent;
+
+  let next = current;
+
+  while (next === current) {
+    next = chaosHeadlines[
+      Math.floor(Math.random() * chaosHeadlines.length)
+    ];
+  }
+
+  headline.textContent = next;
+}
+
+// 4. מבחן אישיות
+function showChaosPersonality(type) {
+  const results = {
+    wild: "💃 את סופת הריקודים! גם הרצפה לא מוכנה למה שמגיע.",
+    genius: "🧠 את המוח שמאחורי הכאוס! יש לך תוכנית לכל דבר.",
+    sleepy: "😴 את מלכת השינה! אפילו החלומות שלך צריכים הפסקה.",
+    drama: "🎭 את דרמה קווין מקצועית! אפילו כוס מים הופכת לסיפור."
+  };
+
+  document.getElementById("personality-result").textContent =
+    results[type] || "הכאוס לא הצליח לפענח אותך!";
+}
+
+// 5. מסיבת הפתעה להורים
+function launchParentsParty() {
+  const result = document.getElementById("parents-party-result");
+
+  result.textContent =
+    "💜 להורים הכי מדהימים בעולם! תודה על כל האהבה, התמיכה והצחוקים. האתר הזה נבנה במיוחד כדי להעלות לכם חיוך! אוהבת אתכם! 💜";
+
+  const emojis = ["🎉", "💜", "⭐", "🎊", "✨", "🪩", "💖"];
+  const container = document.getElementById("confetti-container");
+
+  // מנקים קונפטי ישן
+  container.innerHTML = "";
+
+  // יוצרים חגיגה קצרה
+  for (let i = 0; i < 35; i++) {
+    const piece = document.createElement("span");
+
+    piece.className = "confetti-piece";
+    piece.textContent = emojis[
+      Math.floor(Math.random() * emojis.length)
+    ];
+
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.animationDelay = Math.random() * 1.5 + "s";
+
+    container.appendChild(piece);
+  }
+
+  setTimeout(() => {
+    container.innerHTML = "";
+  }, 5000);
+}
