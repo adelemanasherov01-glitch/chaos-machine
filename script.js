@@ -545,3 +545,190 @@ function launchParentsParty() {
     container.innerHTML = "";
   }, 5000);
 }
+// ===== PART 6: CHAOS WORLD JAVASCRIPT =====
+
+// מטבעות ופריטים
+let chaosCoins = Number(localStorage.getItem("chaosCoins") || 0);
+
+let ownedChaosItems = new Set(
+  JSON.parse(localStorage.getItem("ownedChaosItems") || "[]")
+);
+
+let visitedChaosPlaces = new Set(
+  JSON.parse(localStorage.getItem("visitedChaosPlaces") || "[]")
+);
+
+function updateCoinDisplay() {
+  document.getElementById("coin-balance").textContent = chaosCoins;
+  document.getElementById("owned-items").textContent =
+    ownedChaosItems.size
+      ? "הפריטים שלך: " + [...ownedChaosItems].map(item => {
+          const names = {
+            crown: "👑 כתר",
+            unicorn: "🦄 חד קרן",
+            spaceship: "🛸 חללית"
+          };
+          return names[item];
+        }).join(" | ")
+      : "עדיין אין לך פריטים.";
+}
+
+function addChaosCoins(amount) {
+  chaosCoins += amount;
+  localStorage.setItem("chaosCoins", chaosCoins);
+  updateCoinDisplay();
+}
+
+// מפת העולם
+function visitWorld(place) {
+  const places = {
+    castle: "🏰 הגעת לטירת הכאוס! המלך ביקש ממך לארגן מסיבת פיג'מות.",
+    forest: "🌳 הגעת ליער המסתורין! עץ מדבר גילה לך סוד: תמיד לקחת חטיף.",
+    space: "🚀 הגעת לתחנת החלל! חייזר הציע לך חברות בין-גלקטית.",
+    candy: "🍭 הגעת לאי הממתקים! כל הסוכריות שרות לך שיר ניצחון."
+  };
+
+  const message = document.getElementById("world-message");
+  message.textContent = places[place] || "המקום הזה עדיין מסתורי...";
+
+  if (!visitedChaosPlaces.has(place)) {
+    visitedChaosPlaces.add(place);
+
+    localStorage.setItem(
+      "visitedChaosPlaces",
+      JSON.stringify([...visitedChaosPlaces])
+    );
+
+    addChaosCoins(5);
+    message.textContent += " קיבלת 5 מטבעות על גילוי מקום חדש! 🪙";
+  } else {
+    message.textContent += " כבר ביקרת כאן!";
+  }
+}
+
+// חנות
+function buyChaosItem(item, price) {
+  const message = document.getElementById("shop-message");
+
+  if (ownedChaosItems.has(item)) {
+    message.textContent = "כבר יש לך את הפריט הזה! ✨";
+    return;
+  }
+
+  if (chaosCoins < price) {
+    message.textContent =
+      `אין מספיק מטבעות! חסרים לך ${price - chaosCoins} מטבעות.`;
+    return;
+  }
+
+  chaosCoins -= price;
+  ownedChaosItems.add(item);
+
+  localStorage.setItem("chaosCoins", chaosCoins);
+  localStorage.setItem(
+    "ownedChaosItems",
+    JSON.stringify([...ownedChaosItems])
+  );
+
+  message.textContent = "🎉 הצלחה! הפריט החדש שלך!";
+  updateCoinDisplay();
+}
+
+// בחירת אווטאר
+function chooseAvatar(avatar) {
+  localStorage.setItem("chaosAvatar", avatar);
+
+  document.getElementById("avatar-preview").textContent = avatar;
+  document.getElementById("avatar-message").textContent =
+    "הדמות שלך נבחרה! ברוכה הבאה לעולם הכאוס " + avatar;
+}
+
+// משחק הכוכבים
+let starGameTimer = null;
+let starGameActive = false;
+let starGameScore = 0;
+let starGameTime = 15;
+
+function startStarGame() {
+  if (starGameActive) return;
+
+  starGameActive = true;
+  starGameScore = 0;
+  starGameTime = 15;
+
+  document.getElementById("game-score").textContent = starGameScore;
+  document.getElementById("game-time").textContent = starGameTime;
+  document.getElementById("game-message").textContent =
+    "קדימה! תפסי את הכוכב! ⭐";
+
+  document.getElementById("game-start").disabled = true;
+  document.getElementById("star-target").disabled = false;
+
+  moveStar();
+
+  starGameTimer = setInterval(() => {
+    starGameTime--;
+
+    document.getElementById("game-time").textContent = starGameTime;
+
+    if (starGameTime <= 0) {
+      endStarGame();
+    }
+  }, 1000);
+}
+
+function moveStar() {
+  const star = document.getElementById("star-target");
+  const area = document.getElementById("game-area");
+
+  const maxLeft = Math.max(0, area.clientWidth - star.offsetWidth);
+  const maxTop = Math.max(0, area.clientHeight - star.offsetHeight);
+
+  star.style.left = Math.random() * maxLeft + "px";
+  star.style.top = Math.random() * maxTop + "px";
+}
+
+function catchStar() {
+  if (!starGameActive) return;
+
+  starGameScore++;
+
+  document.getElementById("game-score").textContent = starGameScore;
+
+  moveStar();
+}
+
+function endStarGame() {
+  clearInterval(starGameTimer);
+  starGameActive = false;
+
+  document.getElementById("star-target").disabled = true;
+  document.getElementById("game-start").disabled = false;
+
+  const reward = starGameScore * 2;
+
+  addChaosCoins(reward);
+
+  document.getElementById("game-message").textContent =
+    `המשחק הסתיים! קלעת ${starGameScore} נקודות וקיבלת ${reward} מטבעות! 🪙`;
+
+  if (starGameScore >= 10) {
+    document.getElementById("game-message").textContent +=
+      " את אלופת הכוכבים! 👑";
+  }
+}
+
+// טעינת הנתונים השמורים
+function loadChaosWorld() {
+  updateCoinDisplay();
+
+  const savedAvatar = localStorage.getItem("chaosAvatar");
+
+  if (savedAvatar) {
+    document.getElementById("avatar-preview").textContent = savedAvatar;
+    document.getElementById("avatar-message").textContent =
+      "הדמות השמורה שלך מחכה להרפתקה!";
+  }
+}
+
+loadChaosWorld();
